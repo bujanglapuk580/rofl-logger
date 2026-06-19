@@ -1,0 +1,17 @@
+C:\xampp\htdocs\loggerviewer\
+│
+├── index.html            <-- Clean entry point (Skeleton only)
+│
+├── css/
+│   └── style.css         <-- All styling
+│
+├── js/
+│   ├── config.js         <-- IP, Ports, Thresholds (Edit this one!)
+│   ├── ui.js             <-- Buttons, Toggles, DOM updates
+│   ├── chart.js          <-- Plotly rendering & updates
+│   ├── events.js         <-- Logic for ripple detection
+│   ├── socket.js         <-- WebSocket & History fetching
+│   └── main.js           <-- The "Conductor" that starts everything
+│
+└── lib/
+    └── plotly-2.24.1.min.js  <-- (Recommended: Keep local copy here)

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROFL Live Monitor - GI Sumbawa</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+</head>
+<body>
+
+    <h1>ROFL Frequency Monitor</h1>
+
+    <div class="dashboard">
+        
+        <div id="alarm-banner" class="alarm-banner" style="display:none;">
+            <span>⚠️ WARNING: UNDER FREQUENCY EVENT DETECTED (< 49.50 Hz)</span>
+        </div>
+
+        <div id="islanding-overlay" class="islanding-overlay" style="display:none;">
+            <h1>💀 ISLANDING SCHEME ACTIVATED</h1>
+            <p>Frequency Critical (< 48.00 Hz)</p>
+            <button id="btn-island-reset">RESET ALARM</button>
+        </div>
+
+        <div class="controls">
+            <div class="live-value-box">
+                <div class="live-label">LIVE FREQUENCY - <span id="region-label">REGION</span></div>
+                <span id="freq-display" class="live-number">--.---</span> <span class="unit">Hz</span>
+            </div>
+            
+            <div class="btn-group">
+                <button id="btn-clear">Clear Labels</button>
+                <button id="btn-pause">Pause View</button>
+                <button id="btn-reset">Reset View</button>
+                <div class="toggle-container">
+                    <span style="font-size: 14px; color: #ccc;">Tooltips</span>
+                    <label class="switch">
+                        <input type="checkbox" id="tooltipToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="protection-panel">
+            <div class="ufr-box">
+                <h3>UFR Relay Status</h3>
+                <div class="ufr-grid">
+                    <div id="ufr-lvl-1" class="ufr-item">L1 (49.2)</div>
+                    <div id="ufr-lvl-2" class="ufr-item">L2 (49.0)</div>
+                    <div id="ufr-lvl-3" class="ufr-item">L3 (48.8)</div>
+                    <div id="ufr-lvl-4" class="ufr-item">L4 (48.6)</div>
+                    <div id="ufr-lvl-5" class="ufr-item">L5 (48.4)</div>
+                    <div id="ufr-lvl-6" class="ufr-item">L6 (48.2)</div>
+                </div>
+            </div>
+
+            <div class="log-box">
+                <h3>Event Logs</h3>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 100px;">Time</th>
+                                <th>Event</th>
+                                <th style="width: 100px;">Value</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="chart-container"></div>
+        <div id="status">Initializing...</div>
+        
+        <div style="text-align: center; color: #666; font-size: 12px; margin-top: 5px;">
+            Tip: Click on any point on the chart to add a permanent label.
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/alarms.js"></script>
+    <script src="js/events.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/socket.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
